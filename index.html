@@ -52,6 +52,8 @@ button,input,select{font:inherit;color:inherit}
 .h2{font-size:clamp(34px,4.1vw,58px)}
 .h3{font-size:clamp(26px,2.4vw,34px);line-height:1.06}
 .grad-t,.h1 .w>span{background:linear-gradient(180deg,#1E1D33 30%,#4E4CB4 125%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Caja más amplia arriba y abajo para que el degradado alcance acentos y colitas (g, p, y) sin mover el texto */
+.grad-t{padding:.12em 0 .22em;margin:-.12em 0 -.22em}
 .lead{font-size:clamp(17px,1.45vw,20px);line-height:1.55;color:var(--text-2);margin:0}
 .kicker{display:inline-flex;align-items:center;gap:12px;margin:0 0 24px;font-family:var(--f-mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;background:linear-gradient(90deg,var(--ind-2),var(--tur-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--turquesa);box-shadow:0 0 0 3px rgba(89,198,186,.18),0 0 12px rgba(89,198,186,.8)}
