@@ -33,8 +33,8 @@
   --f-display:"Archivo",system-ui,sans-serif; --f-body:"Archivo",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg);color-scheme:light;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg);color-scheme:light;overflow-x:clip;overscroll-behavior-y:none}
+body{margin:0;overscroll-behavior-y:none;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 ::selection{background:rgba(99,101,235,.22);color:var(--tinta)}
 img,svg{display:block}
 a{color:inherit;text-decoration:none}
@@ -136,7 +136,8 @@ button,input,select{font:inherit;color:inherit}
 .hero-facts li{display:flex;align-items:center;gap:8px}
 .hero-facts svg{width:20px;height:20px;padding:4px;border-radius:50%;color:var(--tur-2);background:rgba(89,198,186,.16);box-shadow:inset 0 0 0 1px rgba(89,198,186,.34)}
 .w{display:inline-block;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.w>span{display:inline-block}
+/* Caja más alta hacia abajo para que el degradado alcance las colitas de g, p, y (sin mover el texto) */
+.w>span{display:inline-block;padding-bottom:.2em;margin-bottom:-.2em}
 
 /* Torre de control */
 .tower-stage{position:relative;margin-top:84px;perspective:1700px}
