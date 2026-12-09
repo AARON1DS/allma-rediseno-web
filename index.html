@@ -59,7 +59,6 @@ button,input,select{font:inherit;color:inherit}
 .kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--turquesa);box-shadow:0 0 0 3px rgba(89,198,186,.18),0 0 12px rgba(89,198,186,.8)}
 .sec-head{margin-bottom:64px;max-width:900px}
 .sec-head .h2{max-width:17em}
-.tag{font-family:var(--f-mono);font-size:11px;color:var(--text-3);padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap;letter-spacing:.01em}
 
 /* ---------- Botones ---------- */
 .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:0;border-radius:11px;font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:box-shadow .35s,background .35s,transform .2s var(--ease)}
@@ -314,18 +313,73 @@ button,input,select{font:inherit;color:inherit}
 .f-proj{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:repeating-linear-gradient(90deg,var(--indigo) 0 4px,transparent 4px 8px);opacity:.45;transition:transform 1.6s var(--ease) .5s}
 .in .f-fill{transform:scaleX(.58)}
 .in .f-proj{transform:scaleX(.82)}
-.budget-bar{position:relative;height:14px;margin:52px 0 50px;border-radius:7px;background:rgba(30,29,51,.07)}
-.bb-fill{position:absolute;inset:0;border-radius:7px;background:linear-gradient(90deg,var(--indigo),#8183F5);box-shadow:0 6px 18px -6px rgba(99,101,235,.6);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.8s var(--ease),background .6s,box-shadow .6s}
-.in .bb-fill{transform:scaleX(.85)}
-.warn .bb-fill{background:linear-gradient(90deg,#E09A33,#F2BE63);box-shadow:0 6px 18px -6px rgba(233,162,59,.7)}
 .mark{position:absolute;top:-8px;bottom:-8px;width:1px;background:rgba(30,29,51,.35)}
 .mark span{position:absolute;top:calc(100% + 6px);transform:translateX(-50%);font-family:var(--f-mono);font-size:11px;white-space:nowrap;color:var(--text-3)}
 .mark span b{font-weight:500}
 .m80 span{top:auto;bottom:calc(100% + 6px)}
 .m80 span b{color:var(--amb-2)}.m100 span b{color:var(--cor-2)}
 .mode{display:inline-flex;padding:3px;border-radius:10px;background:rgba(30,29,51,.03);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px}
-.mode span{padding:6px 12px;border-radius:8px;color:var(--text-3)}
-.mode span.on{color:#A13F27;background:#FDECE7;box-shadow:inset 0 0 0 1px rgba(231,111,81,.35);font-weight:500}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mode button{font:inherit;padding:6px 12px;border:0;border-radius:8px;background:none;color:var(--text-3);cursor:pointer;transition:color .2s,background .2s,box-shadow .2s}
+.mode button:hover{color:var(--text)}
+.mode button[aria-pressed="true"]{color:#A13F27;background:#FDECE7;box-shadow:inset 0 0 0 1px rgba(231,111,81,.35);font-weight:500}
+.mode button[data-m="avisa"][aria-pressed="true"]{color:var(--amb-2);background:#FDF3E2;box-shadow:inset 0 0 0 1px rgba(233,162,59,.4)}
+.mode button:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+/* Gobierno: las llamadas del agente pasan por ALLMA; al llegar al tope, ALLMA las frena */
+#t1{--dur:11s}
+.g-flow{display:flex;align-items:flex-start;margin:2px 0 30px}
+.g-node{flex:none;display:grid;justify-items:center;width:92px;text-align:center}
+.g-node b{margin-top:10px;font-size:13px;font-weight:600;white-space:nowrap}
+.g-node small{margin-top:1px;font-size:11.5px;white-space:nowrap;color:var(--text-3)}
+.g-ico{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;color:var(--ind-2);background:#fff;box-shadow:inset 0 0 0 1px var(--line-2),0 10px 24px -14px rgba(30,29,51,.35);transition:background .4s,box-shadow .4s}
+.g-ico svg{width:24px;height:24px}
+.g-gate .g-ico{width:64px;height:64px;margin-top:-4px;border-radius:18px;box-shadow:inset 0 0 0 1.5px rgba(99,101,235,.45),0 12px 28px -12px rgba(99,101,235,.5)}
+.g-gate .g-ico img{width:32px;height:auto}
+.g-gate .g-ico::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.g-ico s{position:absolute;top:-7px;right:-7px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;box-shadow:0 0 0 3px #fff;transform:scale(0);transition:transform .45s var(--ease)}
+.g-ico s svg{width:12px;height:12px}
+.g-ico .s-x{background:var(--coral)}
+.g-ico .s-b{background:var(--ambar)}
+.g-st{font-weight:500;transition:color .3s}
+.g-st span{display:none}
+.gov[data-state="ok"] .g-st .st-ok,.gov[data-state="warn"] .g-st .st-warn,.gov[data-state="over"] .g-st .st-warn,.gov[data-state="stop"] .g-st .st-stop{display:inline}
+.gov:is([data-state="warn"],[data-state="over"]) .g-st{color:var(--amb-2)}
+.gov[data-state="stop"] .g-st{color:var(--cor-2)}
+.gov:is([data-state="warn"],[data-state="over"]) .g-gate .g-ico{box-shadow:inset 0 0 0 1.5px rgba(233,162,59,.6),0 12px 28px -12px rgba(233,162,59,.55)}
+.gov:is([data-state="warn"],[data-state="over"]) .s-b{transform:scale(1)}
+.gov[data-state="stop"] .g-gate .g-ico{background:#FFF4F1;box-shadow:inset 0 0 0 1.5px rgba(231,111,81,.6),0 12px 28px -12px rgba(231,111,81,.6)}
+.gov[data-state="stop"] .s-x{transform:scale(1)}
+.gov[data-state="stop"] .g-gate .g-ico::after{animation:gring 1.8s ease-out infinite}
+@keyframes gring{0%{box-shadow:0 0 0 0 rgba(231,111,81,.45)}70%,100%{box-shadow:0 0 0 14px rgba(231,111,81,0)}}
+.g-wire{position:relative;flex:1;min-width:36px;height:2px;margin-top:27px;border-radius:1px;background:linear-gradient(90deg,rgba(99,101,235,.16),rgba(99,101,235,.34),rgba(99,101,235,.16));transition:opacity .4s}
+.g-wire i,.g-wire em{position:absolute;top:-4px;left:0;width:18px;height:10px;margin-left:-9px;border-radius:5px;opacity:0}
+.g-wire i{background:linear-gradient(90deg,#8183F5,var(--indigo));box-shadow:0 0 0 3px rgba(99,101,235,.12),0 4px 10px -2px rgba(99,101,235,.6)}
+.in .g-wire i{animation:gflow 1.8s linear infinite}
+.in .g-wire i:nth-child(2){animation-delay:-.6s}
+.in .g-wire i:nth-child(3){animation-delay:-1.2s}
+@keyframes gflow{0%{left:0;opacity:0}12%,88%{opacity:1}100%{left:100%;opacity:0}}
+.gov[data-state="stop"] .g-w1 i{animation-name:ghit}
+@keyframes ghit{0%{left:0;opacity:0}12%{opacity:1}78%{left:calc(100% - 6px);opacity:1;transform:none;background:var(--indigo)}88%{left:calc(100% - 6px);opacity:1;transform:scale(1.3);background:var(--coral);box-shadow:0 0 0 4px rgba(231,111,81,.18)}100%{left:calc(100% - 10px);opacity:0;transform:scale(.6);background:var(--coral)}}
+.g-wire em{top:7px;width:14px;height:8px;margin-left:-7px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--coral)}
+.gov[data-state="stop"] .g-w1 em{animation:gback 1.8s linear .9s infinite}
+@keyframes gback{0%{left:100%;opacity:0}12%,88%{opacity:1}100%{left:0;opacity:0}}
+.gov[data-state="stop"] .g-w2{background:repeating-linear-gradient(90deg,rgba(231,111,81,.5) 0 4px,transparent 4px 9px)}
+.gov[data-state="stop"] .g-w2 i{animation:none;opacity:0}
+.gov[data-state="stop"] .g-prov{opacity:.55}
+.g-prov{transition:opacity .4s}
+.g-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.g-amt{transition:color .3s}
+.gov:is([data-state="stop"],[data-state="over"]) .g-amt{color:var(--cor-2)}
+.g-ctl{display:grid;justify-items:end;gap:6px}
+.g-bar{position:relative;height:12px;margin:44px 0 42px;border-radius:6px;background:rgba(30,29,51,.07)}
+.g-fill{position:absolute;inset:0;border-radius:6px;transform-origin:0 50%;transform:scaleX(.78);background:linear-gradient(90deg,var(--indigo),#8183F5);box-shadow:0 6px 18px -6px rgba(99,101,235,.6);transition:background .5s,box-shadow .5s}
+.gov:is([data-state="warn"],[data-state="over"]) .g-fill{background:linear-gradient(90deg,#E09A33,#F2BE63);box-shadow:0 6px 18px -6px rgba(233,162,59,.7)}
+.gov[data-state="stop"] .g-fill{background:linear-gradient(90deg,#E09A33,var(--coral));box-shadow:0 6px 18px -6px rgba(231,111,81,.7)}
+.g-log li{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .55s var(--ease)}
+.gov:is([data-state="warn"],[data-state="stop"],[data-state="over"]) .l-warn,.gov:is([data-state="stop"],[data-state="over"]) .l-cap,.gov[data-state="stop"] .l-blk{opacity:1;transform:none}
+.g-log b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.gov .m-avisa,.gov[data-mode="avisa"] .m-frena{display:none}
+.gov[data-mode="avisa"] .m-avisa{display:inline}
 .events{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .events li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--text-2)}
 .events li:last-child{border-bottom:0;padding-bottom:0}
@@ -367,12 +421,31 @@ button,input,select{font:inherit;color:inherit}
 .diff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .diff-card{position:relative;display:flex;flex-direction:column;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),var(--lift);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
 .diff-card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line),0 1px 2px rgba(30,29,51,.05),0 30px 60px -30px rgba(99,101,235,.45)}
-.diff-art{position:relative;display:grid;place-items:center;height:250px;padding:44px 22px 22px;border-bottom:1px solid var(--line);background:radial-gradient(80% 90% at 15% 0%,rgba(99,101,235,.11),transparent 60%),radial-gradient(70% 90% at 100% 100%,rgba(89,198,186,.13),transparent 60%),#F8F8FD}
+.diff-art{position:relative;display:grid;place-items:center;height:250px;padding:22px;border-bottom:1px solid var(--line);background:radial-gradient(80% 90% at 15% 0%,rgba(99,101,235,.11),transparent 60%),radial-gradient(70% 90% at 100% 100%,rgba(89,198,186,.13),transparent 60%),#F8F8FD}
 .diff-art::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(30,29,51,.11) 1px,transparent 1.3px);background-size:20px 20px;-webkit-mask-image:radial-gradient(70% 80% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 80% at 50% 50%,#000,transparent)}
-.diff-art .tag{position:absolute;top:12px;right:12px}
 .diff-body{padding:24px 26px 28px}
 .diff-body h3{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
 .diff-body p{margin:0;font-size:15px;line-height:1.5;color:var(--text-2)}
+/* 4. Vinculación sencilla: tarjeta ancha con los 3 pasos unidos por una línea */
+.diff-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
+.diff-wide .diff-body{order:-1;align-self:center;padding:32px 34px}
+.diff-wide .diff-body h3{font-size:22px}
+.diff-wide .diff-art{height:auto;padding:38px 34px;border-bottom:0;border-left:1px solid var(--line)}
+.d-link{position:relative;width:100%}
+.d-line{position:absolute;top:23px;left:23px;right:calc((100% - 48px) / 3 - 23px);height:2px;border-radius:1px;background:rgba(99,101,235,.16)}
+.d-line::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,var(--indigo),var(--turquesa));transform-origin:0 50%;transform:scaleX(0);transition:transform 1.5s var(--ease) .4s}
+.in .d-line::before{transform:scaleX(1)}
+.d-line i{position:absolute;top:-4px;left:0;width:18px;height:10px;margin-left:-9px;border-radius:5px;background:linear-gradient(90deg,#8183F5,var(--indigo));box-shadow:0 0 0 3px rgba(99,101,235,.12),0 4px 10px -2px rgba(99,101,235,.6);opacity:0}
+.in .d-line i{animation:gflow 2.6s linear 2s infinite}
+.d-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.d-steps li{position:relative;display:grid;justify-items:start;align-content:start;gap:3px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s var(--ease);transition-delay:calc(.3s + var(--i) * .4s)}
+.in .d-steps li{opacity:1;transform:none}
+.d-steps .s-ico{display:grid;place-items:center;width:46px;height:46px;margin-bottom:12px;border-radius:14px;color:var(--ind-2);background:#fff;box-shadow:inset 0 0 0 1px var(--line-2),0 10px 22px -14px rgba(30,29,51,.35)}
+.d-steps .s-ico svg{width:22px;height:22px}
+.d-steps li:last-child .s-ico{color:#fff;background:linear-gradient(135deg,var(--turquesa),#3FAFA3);box-shadow:0 10px 22px -10px rgba(89,198,186,.75)}
+.d-steps .s-n{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.d-steps b{font-size:15.5px;font-weight:600}
+.d-steps small{font-size:13.5px;line-height:1.45;color:var(--text-2)}
 /* 1. Multiproveedor: ALLMA conectado a varios proveedores a la vez */
 .d-net{position:relative;width:100%;max-width:320px;height:auto;overflow:visible}
 .d-net text{font-family:var(--f-mono);font-size:10.5px;fill:var(--text-2);text-anchor:middle}
@@ -563,7 +636,6 @@ button,input,select{font:inherit;color:inherit}
 .check-card b{display:block;font-size:14px;font-weight:500}
 .check-card small{display:block;margin-top:1px;font-size:12.5px;color:var(--text-3)}
 .form .btn{width:100%;justify-content:center;padding:15px}
-.form-note{margin:14px 0 0;font-size:12px;text-align:center;color:var(--text-3)}
 .ok{display:none;text-align:center;padding:48px 10px}
 .ok svg{width:60px;height:60px;margin:0 auto 20px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 6px 12px rgba(89,198,186,.45))}
 .ok circle{stroke:rgba(89,198,186,.35)}
@@ -637,6 +709,14 @@ button,input,select{font:inherit;color:inherit}
 }
 @media (max-width:820px){
   .diff-grid{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}
+  .diff-wide{display:flex}
+  .diff-wide .diff-body{order:0;padding:24px 26px 28px}
+  .diff-wide .diff-body h3{font-size:18px}
+  .diff-wide .diff-art{padding:30px 26px;border-left:0;border-bottom:1px solid var(--line)}
+  .d-line{display:none}
+  .d-steps{grid-template-columns:minmax(0,1fr);gap:18px}
+  .d-steps li{grid-template-columns:46px minmax(0,1fr);column-gap:16px;row-gap:1px}
+  .d-steps .s-ico{grid-row:1/span 3;margin:0}
   .hero{padding-top:136px}
   .tower-stage{margin-top:60px}
   .tower-grid{grid-template-columns:minmax(0,1fr);gap:60px;padding:22px 16px 26px}
@@ -684,6 +764,19 @@ button,input,select{font:inherit;color:inherit}
   .q-row{grid-template-columns:1fr 1fr}
   .q-row>div:first-child{grid-column:1/-1}
   .events li{grid-template-columns:auto 1fr;font-size:13px}
+  .g-node{width:58px}
+  .g-wire{min-width:40px}
+  .g-wire i{width:12px;height:8px;top:-3px;margin-left:-6px}
+  .g-wire i:nth-child(3){display:none}
+  .in .g-wire i:nth-child(2){animation-delay:-.9s}
+  .g-node b{font-size:12px}
+  .g-node small{font-size:10.5px}
+  .g-ico{width:46px;height:46px;border-radius:13px}
+  .g-ico svg{width:20px;height:20px}
+  .g-gate .g-ico{width:52px;height:52px;margin-top:-3px;border-radius:15px}
+  .g-gate .g-ico img{width:26px}
+  .g-wire{margin-top:22px}
+  .g-ctl{justify-items:start}
   .events time{grid-column:2}
   .trust-list{grid-template-columns:1fr}
   .v-keys code{display:none}
@@ -798,10 +891,9 @@ button,input,select{font:inherit;color:inherit}
 
     <!-- Torre de control: tus aplicaciones pasan por ALLMA hacia los proveedores -->
     <div class="tower-stage" id="towerStage">
-    <div class="tower beam" id="tower" aria-label="Ejemplo de cómo ALLMA controla el gasto en IA, con datos de ejemplo">
+    <div class="tower beam" id="tower" aria-label="Ejemplo de cómo ALLMA controla el gasto en IA">
       <div class="tower-head">
         <span><span class="live"></span><b>Acme</b> · tráfico de IA en este momento</span>
-        <span class="tag">Datos de ejemplo</span>
       </div>
       <div class="tower-grid" id="towerGrid">
         <svg class="wires" id="wires" aria-hidden="true"></svg>
@@ -942,7 +1034,7 @@ button,input,select{font:inherit;color:inherit}
           <a href="#demo" class="link">Verlo en una demo <svg><use href="#i-arrow"/></svg></a>
         </div>
         <div class="card" data-chart="donut">
-          <div class="card-head"><div class="card-title">Gasto por área<small>Acme · diciembre</small></div><span class="tag">Datos de ejemplo</span></div>
+          <div class="card-head"><div class="card-title">Gasto por área<small>Acme · diciembre</small></div></div>
           <div class="donut-wrap">
             <div class="donut">
               <svg viewBox="0 0 220 220" aria-hidden="true">
@@ -982,21 +1074,29 @@ button,input,select{font:inherit;color:inherit}
           </ul>
           <a href="#demo" class="link">Verlo en una demo <svg><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="card" data-chart="budget">
-          <div class="card-head"><div class="card-title">Presupuesto · Soporte<small>Diciembre</small></div><span class="tag">Datos de ejemplo</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
-            <div class="big"><span class="odo" data-odo="$17,000">$17,000</span><small>de $20,000</small></div>
-            <div class="mode" aria-label="Modo del tope"><span>Solo avisa</span><span class="on">Frena</span></div>
+        <div class="card gov" data-chart="gov" data-mode="frena" data-state="ok">
+          <div class="card-head"><div class="card-title">Presupuesto · Soporte<small>Diciembre</small></div></div>
+          <p class="sr-only">Ejemplo: las llamadas del agente de soporte pasan por ALLMA antes de llegar al proveedor. Al 80 % del presupuesto, ALLMA envía un aviso a Slack. Al llegar al tope, ALLMA frena las llamadas nuevas y el agente recibe el motivo.</p>
+          <div class="g-flow" aria-hidden="true">
+            <div class="g-node"><span class="g-ico"><svg><use href="#i-bot"/></svg></span><b>Agente</b><small>Soporte</small></div>
+            <div class="g-wire g-w1"><i></i><i></i><i></i><em></em></div>
+            <div class="g-node g-gate"><span class="g-ico"><img src="ALLMA_logo_reducido.png" alt=""><s class="s-b"><svg><use href="#i-bell"/></svg></s><s class="s-x"><svg><use href="#i-x"/></svg></s></span><b>ALLMA</b><small class="g-st"><span class="st-ok">Deja pasar</span><span class="st-warn">Avisa</span><span class="st-stop">Frena</span></small></div>
+            <div class="g-wire g-w2"><i></i><i></i><i></i></div>
+            <div class="g-node g-prov"><span class="g-ico"><svg><use href="#i-servers"/></svg></span><b>Proveedor A</b><small>Modelo de IA</small></div>
           </div>
-          <div class="budget-bar">
-            <div class="bb-fill"></div>
+          <div class="g-top">
+            <div class="big" aria-hidden="true"><span class="g-amt">$15,600</span><small>de $20,000</small></div>
+            <div class="g-ctl"><span class="cap" id="g-mode-t">Al llegar al tope</span><div class="mode" role="group" aria-labelledby="g-mode-t"><button type="button" data-m="avisa" aria-pressed="false">Solo avisa</button><button type="button" data-m="frena" aria-pressed="true">Frena</button></div></div>
+          </div>
+          <div class="g-bar" aria-hidden="true">
+            <div class="g-fill"></div>
             <div class="mark m80" style="left:80%"><span><b>80 %</b> aviso</span></div>
-            <div class="mark m100" style="left:100%"><span style="transform:translateX(-100%)"><b>100 %</b> bloqueo</span></div>
+            <div class="mark m100" style="left:100%"><span style="transform:translateX(-100%)"><b>100 %</b> tope</span></div>
           </div>
-          <ul class="events stag">
-            <li style="--i:2"><span class="dot d-ambar"></span><span>Soporte llegó al 85 % — aviso enviado a Slack</span><time>hace 2 h</time></li>
-            <li style="--i:3"><span class="dot d-coral"></span><span>Loop en el agente de ventas — bloqueado</span><time>hace 5 min</time></li>
-            <li style="--i:4"><span class="dot d-indigo"></span><span>Gasto fuera de lo normal en Marketing</span><time>ayer</time></li>
+          <ul class="events g-log" aria-hidden="true">
+            <li class="l-warn"><span class="dot d-ambar"></span><span>Soporte llegó al 80 % · aviso enviado a Slack</span><time>ahora</time></li>
+            <li class="l-cap"><span class="dot d-coral"></span><span><span class="m-frena">Llegó al tope · ALLMA frena las llamadas nuevas</span><span class="m-avisa">Pasó el tope · aviso enviado, las llamadas siguen</span></span><time>ahora</time></li>
+            <li class="l-blk"><span class="dot d-coral"></span><span>Llamadas frenadas: <b class="g-nblk">0</b> · el agente recibe el motivo</span><time>ahora</time></li>
           </ul>
         </div>
       </div>
@@ -1012,7 +1112,7 @@ button,input,select{font:inherit;color:inherit}
           <a href="#demo" class="link">Verlo en una demo <svg><use href="#i-arrow"/></svg></a>
         </div>
         <div class="card" data-chart="radar">
-          <div class="card-head"><div class="card-title">Calidad · Atención al cliente<small>Últimos 30 días</small></div><span class="tag">Datos de ejemplo</span></div>
+          <div class="card-head"><div class="card-title">Calidad · Atención al cliente<small>Últimos 30 días</small></div></div>
           <svg class="radar" id="radar" viewBox="0 0 400 250" aria-label="Radar de calidad en 6 dimensiones"></svg>
           <div class="q-row stag">
             <div style="--i:3"><span class="cap">Costo por punto de calidad</span><div class="big" style="color:var(--ind-2)"><span class="odo" data-odo="$0.42">$0.42</span></div></div>
@@ -1034,7 +1134,7 @@ button,input,select{font:inherit;color:inherit}
           <a href="#demo" class="link">Verlo en una demo <svg><use href="#i-arrow"/></svg></a>
         </div>
         <div class="card" data-chart="recs">
-          <div class="card-head"><div class="card-title">Recomendaciones<small>10 detectores activos</small></div><span class="tag">Datos de ejemplo</span></div>
+          <div class="card-head"><div class="card-title">Recomendaciones<small>10 detectores activos</small></div></div>
           <div style="margin-bottom:22px">
             <span class="cap">Ahorro estimado</span>
             <div class="big" style="margin-top:10px;color:var(--tur-2)"><span class="odo" data-odo="$8,030">$8,030</span><small>/mes</small></div>
@@ -1057,8 +1157,8 @@ button,input,select{font:inherit;color:inherit}
     <div class="trust-head">
       <p class="kicker" data-r>Seguridad</p>
       <h2 class="display h2 grad-t" id="confianza-t" data-r style="--d:.08s">En qué reside la confiabilidad de ALLMA.</h2>
-      <div class="vault" id="vault" data-r data-chart="vault" style="--d:.16s" aria-label="Ejemplo de seguridad en ALLMA, con datos de ejemplo">
-        <div class="v-head"><span><svg><use href="#i-hand"/></svg>Acme · Seguridad</span><span class="tag">Datos de ejemplo</span></div>
+      <div class="vault" id="vault" data-r data-chart="vault" style="--d:.16s" aria-label="Ejemplo de seguridad en ALLMA">
+        <div class="v-head"><span><svg><use href="#i-hand"/></svg>Acme · Seguridad</span></div>
         <ul class="v-keys stag">
           <li style="--i:0"><svg><use href="#i-db"/></svg><span>Base de datos · Acme</span><span class="v-r"><em>Aislada</em><em>Cifrada</em></span></li>
           <li style="--i:1"><svg><use href="#i-lock"/></svg><span>Clave · Proveedor A</span><span class="v-r"><code>••••••••3f9a</code><em>Cifrada</em></span></li>
@@ -1099,7 +1199,6 @@ button,input,select{font:inherit;color:inherit}
       </article>
       <article class="diff-card spot" data-r data-chart="diff" style="--d:.08s">
         <div class="diff-art" aria-hidden="true">
-          <span class="tag">Datos de ejemplo</span>
           <ul class="d-roles">
             <li style="--i:0"><span class="av">AN</span><span class="who">ana@acme.com</span><em class="r1">Dueño</em></li>
             <li style="--i:1"><span class="av">LU</span><span class="who">luis@acme.com</span><em class="r2">Administrador</em></li>
@@ -1110,7 +1209,6 @@ button,input,select{font:inherit;color:inherit}
       </article>
       <article class="diff-card spot" data-r data-chart="diff" style="--d:.16s">
         <div class="diff-art" aria-hidden="true">
-          <span class="tag">Datos de ejemplo</span>
           <div class="d-bill">
             <div class="b-head">Factura · Proveedor A</div>
             <div class="b-row" style="--i:0"><span>Consumo de IA</span><b><span class="odo" data-odo="$48,210">$48,210</span></b></div>
@@ -1119,6 +1217,19 @@ button,input,select{font:inherit;color:inherit}
           </div>
         </div>
         <div class="diff-body"><h3>Sin comisiones ocultas por uso</h3><p>Sigue pagando directamente al proveedor, sin intermediarios.</p></div>
+      </article>
+      <article class="diff-card diff-wide spot" data-r data-chart="diff" style="--d:.24s">
+        <div class="diff-art">
+          <div class="d-link">
+            <span class="d-line" aria-hidden="true"><i></i></span>
+            <ol class="d-steps">
+              <li style="--i:0"><span class="s-ico" aria-hidden="true"><svg><use href="#i-sso"/></svg></span><span class="s-n">Paso 1</span><b>Agrega tus claves</b><small>Las de tu proveedor de IA. Se guardan cifradas.</small></li>
+              <li style="--i:1"><span class="s-ico" aria-hidden="true"><svg><use href="#i-link"/></svg></span><span class="s-n">Paso 2</span><b>Cambia una URL</b><small>Tu aplicación llama a ALLMA en lugar del proveedor.</small></li>
+              <li style="--i:2"><span class="s-ico" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span class="s-n">Paso 3</span><b>Listo</b><small>Cada llamada aparece en tu panel, con su costo.</small></li>
+            </ol>
+          </div>
+        </div>
+        <div class="diff-body"><h3>Vinculación sencilla</h3><p>Conecta ALLMA en 3 pasos. Cambias una URL, no tu código.</p></div>
       </article>
     </div>
   </div>
@@ -1266,7 +1377,6 @@ button,input,select{font:inherit;color:inherit}
           </div>
           <label class="check-card"><input type="checkbox"><span><b>Quiero probar ALLMA 30 días</b><small>Opcional</small></span></label>
           <button class="btn btn-primary" type="submit">Pedir una demo <svg><use href="#i-arrow"/></svg></button>
-          <p class="form-note">Mockup: el formulario no envía datos.</p>
         </form>
         <div class="ok" role="status"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><path pathLength="1" d="M17 29l7.5 7.5L40 21"/></svg><b>¡Gracias!</b><p>Te escribiremos muy pronto para agendar la demo.</p></div>
       </div>
@@ -1375,21 +1485,57 @@ button,input,select{font:inherit;color:inherit}
     svg.innerHTML = out;
   })();
 
+  /* ---- Gobierno: las llamadas pasan por ALLMA hasta que se acaba el tope ---- */
+  var gov = $('.gov'), govRaf = 0, govN = 0;
+  function govSet(spent, state){
+    $('.g-amt', gov).textContent = '$' + (Math.round(spent / 10) * 10).toLocaleString('en-US');
+    $('.g-fill', gov).style.transform = 'scaleX(' + Math.min(1, spent / 20000).toFixed(4) + ')';
+    if (gov.dataset.state !== state) gov.dataset.state = state;
+  }
+  function govRun(){
+    if (!gov) return;
+    cancelAnimationFrame(govRaf);
+    var frena = gov.dataset.mode === 'frena', CAP = 20000, FROM = 15600, RISE = 3800, OVER = 900;
+    govN = reduce && frena ? 3 : 0; $('.g-nblk', gov).textContent = govN;
+    if (reduce){ govSet(frena ? CAP : CAP + OVER, frena ? 'stop' : 'over'); return; }
+    var t0 = performance.now() + 350;
+    govSet(FROM, 'ok');
+    govRaf = requestAnimationFrame(function frame(now){
+      var t = Math.max(0, now - t0), k = Math.min(1, t / RISE);
+      var e = k < .5 ? 2 * k * k : 1 - Math.pow(2 - 2 * k, 2) / 2;
+      var spent = FROM + (CAP - FROM) * e;
+      if (!frena && t > RISE) spent = CAP + OVER * Math.min(1, (t - RISE) / 3000);
+      var r = spent / CAP;
+      govSet(spent, r < .8 ? 'ok' : r < 1 ? 'warn' : frena ? 'stop' : 'over');
+      if (frena ? k < 1 : t < RISE + 3000) govRaf = requestAnimationFrame(frame);
+    });
+  }
+  if (gov){
+    $$('.g-w1 i', gov).forEach(function(p){
+      p.addEventListener('animationiteration', function(){ if (gov.dataset.state === 'stop'){ govN++; $('.g-nblk', gov).textContent = govN; } });
+    });
+    $$('.mode button', gov).forEach(function(b){
+      b.addEventListener('click', function(){
+        gov.dataset.mode = b.dataset.m;
+        $$('.mode button', gov).forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+        auto = false; tabsBox.classList.remove('auto');
+        govRun();
+      });
+    });
+  }
+
   /* ---- Gráficas ---- */
-  var budgetTimer;
   function runChart(el){
     el.classList.add('in');
     $$('[data-odo]', el).forEach(function(o){ odoStart(o, o.dataset.odo, 250); });
     $$('.seg', el).forEach(function(s){ var p = +s.dataset.p; s.style.strokeDasharray = p + ' ' + (100 - p); });
     $$('.rv', el).forEach(function(s){ var p = +s.dataset.p; s.style.strokeDasharray = p + ' ' + (100 - p); });
-    if (el.dataset.chart === 'budget'){
-      clearTimeout(budgetTimer);
-      if (reduce) el.classList.add('warn'); else budgetTimer = setTimeout(function(){ el.classList.add('warn'); }, 1250);
-    }
+    if (el.dataset.chart === 'gov') govRun();
   }
   function resetChart(el){
     el.classList.add('noanim');
-    el.classList.remove('in', 'warn');
+    el.classList.remove('in');
+    if (el === gov){ cancelAnimationFrame(govRaf); govSet(15600, 'ok'); }
     $$('.seg,.rv', el).forEach(function(s){ s.style.strokeDasharray = '0 100'; });
     el.offsetHeight;
     el.classList.remove('noanim');
